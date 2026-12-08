@@ -38,5 +38,7 @@ def create_app():
     # Register Customer Blueprint
     from app.routes.customer import customer
     app.register_blueprint(customer)
+    with app.app_context():
+        db.create_all()
 
     return app
