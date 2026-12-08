@@ -1,4 +1,5 @@
-
+import os
+from werkzeug.security import generate_password_hash
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_login import LoginManager
@@ -40,5 +41,23 @@ def create_app():
     app.register_blueprint(customer)
     with app.app_context():
         db.create_all()
+
+        admin_email = os.getenv("ADMIN_EMAIL", "").strip().lower()
+        admin_password = os.getenv("ADMIN_PASSWORD", "")
+        admin_name = os.getenv("ADMIN_NAME", "Administrator")
+
+        if admin_email and admin_password:
+            existing_admin = Admin.query.filter_by(
+                email=admin_email
+            ).first()
+
+            if not existing_admin:
+                new_admin = Admin(
+                    full_name=admin_name,
+                    email=admin_email,
+                    password=generate_password_hash(admin_password)
+                )
+                db.session.add(new_admin)
+                db.session.commit()
 
     return app
