@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Beauty & Glow{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #fff9fb;
+            color: #49313c;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        .main-navbar {
+            background: rgba(255,255,255,0.98);
+            padding: 14px 0;
+            box-shadow: 0 3px 18px rgba(112,32,68,0.08);
+        }
+
+        .beauty-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-initials {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            font-style: italic;
+            color: #741b43;
+        }
+
+        .logo-initials span {
+            color: #c49a6c;
+            font-size: 23px;
+        }
+
+        .logo-details {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.3;
+        }
+
+        .logo-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #741b43;
+        }
+
+        .logo-tagline {
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            color: #a77b8e;
+        }
+
+        .main-navbar .nav-link {
+            color: #49313c;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 13px !important;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .main-navbar .nav-link:hover {
+            color: #8e2454;
+            background: #fff0f5;
+        }
+
+        .main-navbar .nav-btn {
+            background: #8e2454;
+            color: white !important;
+            padding: 10px 22px !important;
+            border-radius: 25px;
+        }
+
+        .main-navbar .nav-btn:hover {
+            background: #702044;
+        }
+
+        /* Main content */
+        .page-content {
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Footer */
+        .main-footer {
+            background: #381b2b;
+            color: #f8dce8;
+            padding: 35px 0 20px;
+            margin-top: 60px;
+        }
+
+        .main-footer h4 {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 23px;
+        }
+
+        .main-footer p {
+            font-size: 13px;
+            color: #e6c3d2;
+        }
+
+        .footer-line {
+            border-color: rgba(255,255,255,0.15);
+            margin: 22px 0;
+        }
+
+        @media (max-width: 768px) {
+            .logo-name {
+                font-size: 14px;
+            }
+
+            .main-navbar .nav-link {
+                padding: 9px 12px !important;
+            }
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg main-navbar sticky-top">
+        <div class="container">
+
+            <a class="beauty-logo" href="{{ url_for('customer.home') }}">
+                <span class="logo-initials">B<span>&</span>G</span>
+                <span class="logo-details">
+                    <span class="logo-name">BEAUTY & GLOW</span>
+                    <span class="logo-tagline">YOUR BEAUTY, YOUR STYLE</span>
+                </span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('customer.home') }}">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('customer.products') }}">Shop</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('customer.cart') }}">Cart</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('customer.my_orders') }}">My Orders</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('customer.profile') }}">My Profile</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link nav-btn" href="{{ url_for('auth.logout') }}">Logout</a>
+                    </li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="page-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container text-center">
+
+            <h4>Beauty & Glow</h4>
+
+            <p class="mt-2">
+                Discover your beauty. Celebrate your glow.
+            </p>
+
+            <hr class="footer-line">
+
+            <p class="mb-0">
+                © 2026 Beauty & Glow. All Rights Reserved.
+            </p>
+
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

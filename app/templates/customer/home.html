@@ -1,0 +1,1226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Beauty & Glow | Premium Beauty Store</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fffafa;
+            font-family: 'DM Sans', sans-serif;
+            color: #35232c;
+        }
+
+        /* Top announcement */
+        .announcement {
+            background: #741b43;
+            color: white;
+            text-align: center;
+            padding: 9px;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            padding: 17px 0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .navbar-brand {
+            color: #8e2454 !important;
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .navbar .nav-link {
+            color: #49313c;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 7px;
+        }
+
+        .navbar .nav-link:hover {
+            color: #c04478;
+        }
+
+        .nav-btn {
+            background: #8e2454;
+            color: white !important;
+            border-radius: 25px;
+            padding: 9px 19px !important;
+        }
+
+        .nav-btn:hover {
+            background: #b3326b;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 510px;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(255,239,245,0.97) 0%, rgba(255,239,245,0.88) 48%, rgba(255,239,245,0.10) 100%),
+                url("https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1600") center/cover;
+            padding: 70px 0;
+        }
+
+        .hero-content {
+            max-width: 580px;
+        }
+
+        .hero-label {
+            color: #a52e62;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 5vw, 65px);
+            color: #702044;
+            line-height: 1.15;
+            margin: 18px 0;
+        }
+
+        .hero p {
+            color: #684d5b;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 480px;
+        }
+
+        .btn-main {
+            background: #8e2454;
+            color: white;
+            border-radius: 30px;
+            padding: 13px 28px;
+            font-weight: 600;
+            border: 1px solid #8e2454;
+        }
+
+        .btn-main:hover {
+            background: #b3326b;
+            color: white;
+        }
+
+        .btn-outline-pink {
+            color: #8e2454;
+            border: 1px solid #8e2454;
+            border-radius: 30px;
+            padding: 13px 25px;
+            font-weight: 600;
+        }
+
+        .btn-outline-pink:hover {
+            background: #8e2454;
+            color: white;
+        }
+
+        /* Benefits strip */
+        .benefits {
+            background: white;
+            padding: 25px 0;
+            border-bottom: 1px solid #f4e5eb;
+        }
+
+        .benefit-item {
+            text-align: center;
+            color: #6e3852;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .benefit-item span {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 6px;
+        }
+
+        /* Section heading */
+        .section-heading {
+            font-family: 'Playfair Display', serif;
+            color: #702044;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .section-subtitle {
+            color: #876b79;
+            font-size: 15px;
+        }
+
+        /* Categories */
+        .category-section {
+            padding: 75px 0;
+        }
+
+        .category-card {
+            position: relative;
+            display: block;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 14px;
+            text-decoration: none;
+            box-shadow: 0 5px 18px rgba(80,30,50,0.10);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .category-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 35%, rgba(35,12,25,0.78));
+            display: flex;
+            flex-direction: column;
+            justify-content: end;
+            padding: 22px;
+            color: white;
+        }
+
+        .category-overlay h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .category-overlay p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* Promotion */
+        .promo-section {
+            padding: 20px 0 75px;
+        }
+
+        .promo-banner {
+            background: linear-gradient(120deg, #7c2049, #bd5480);
+            color: white;
+            border-radius: 18px;
+            padding: 48px;
+            overflow: hidden;
+        }
+
+        .promo-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+        }
+
+        .promo-banner p {
+            color: #ffe5ef;
+        }
+
+        .promo-btn {
+            background: white;
+            color: #8e2454;
+            border-radius: 25px;
+            padding: 12px 25px;
+            font-weight: bold;
+        }
+
+        .promo-btn:hover {
+            background: #ffe5ef;
+            color: #8e2454;
+        }
+
+        /* Why choose us */
+        .why-section {
+            background: #fff0f5;
+            padding: 70px 0;
+        }
+
+        .why-card {
+            background: white;
+            border-radius: 13px;
+            padding: 30px 20px;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 4px 14px rgba(80,30,50,0.05);
+        }
+
+        .why-icon {
+            font-size: 34px;
+            margin-bottom: 15px;
+        }
+
+        .why-card h5 {
+            color: #84244e;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .why-card p {
+            color: #806b76;
+            font-size: 13px;
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #381b2b;
+            color: #f8e9ef;
+            padding: 50px 0 20px;
+        }
+
+        footer h4 {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 25px;
+        }
+
+        footer a {
+            color: #f1cbd9;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #654456;
+            margin-top: 30px;
+            padding-top: 18px;
+            text-align: center;
+            color: #d7b9c8;
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                min-height: 440px;
+                background-position: 65% center;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .category-card {
+                height: 250px;
+            }
+
+            .promo-banner {
+                padding: 30px 22px;
+            }
+
+            .promo-banner h2 {
+                font-size: 28px;
+            }
+
+            .benefit-item {
+                margin-bottom: 18px;
+            }
+        }
+        /* Trending Products Spacing */
+.trending-section {
+    padding: 75px 0;
+}
+
+.trending-section .section-heading {
+    margin-bottom: 12px;
+}
+
+.trending-section .section-subtitle {
+    margin-bottom: 0;
+}
+/* Trending Products - Equal Image Size */
+.trending-section .why-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.trending-section .why-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.trending-section .why-card .btn {
+    margin-top: auto !important;
+    align-self: center;
+}
+/* Best Sellers Section */
+.best-sellers-section {
+    padding: 75px 0;
+    background: #fffafa;
+}
+
+.best-seller-card {
+    background: white;
+    padding: 18px;
+    border-radius: 14px;
+    height: 100%;
+    box-shadow: 0 4px 18px rgba(80,30,50,0.08);
+    transition: 0.3s;
+    text-align: center;
+}
+
+.best-seller-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 25px rgba(80,30,50,0.13);
+}
+
+.best-seller-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.best-seller-card h5 {
+    color: #84244e;
+    font-weight: bold;
+    margin-top: 18px;
+}
+
+.best-seller-price {
+    color: #8e2454;
+    font-size: 19px;
+    font-weight: bold;
+}
+/* Premium Beauty & Glow Logo */
+.beauty-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo-icon {
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(135deg, #8e2454, #c65b89);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 4px 12px rgba(142,36,84,0.2);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+}
+
+.logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-weight: bold;
+    color: #8e2454;
+    letter-spacing: 1px;
+}
+
+.logo-tagline {
+    font-size: 9px;
+    color: #a56a83;
+    letter-spacing: 2px;
+    margin-top: 4px;
+}
+/* Premium Navbar Links */
+.navbar {
+    padding: 15px 0;
+    background: rgba(255,255,255,0.97);
+    box-shadow: 0 3px 15px rgba(112,32,68,0.08);
+}
+
+.navbar .nav-link {
+    color: #49313c;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 5px;
+    padding: 10px 12px !important;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.navbar .nav-link:hover {
+    color: #8e2454;
+    background: #fff0f5;
+}
+
+.navbar .nav-btn {
+    background: linear-gradient(135deg, #8e2454, #b3326b);
+    color: white !important;
+    padding: 10px 22px !important;
+    border-radius: 25px;
+    box-shadow: 0 4px 10px rgba(142,36,84,0.18);
+}
+
+.navbar .nav-btn:hover {
+    background: #702044;
+    color: white !important;
+    transform: translateY(-2px);
+}
+
+.navbar-toggler {
+    border-color: #e8c5d4;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(142,36,84,0.12);
+}
+.beauty-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    font-style: italic;
+    color: #741b43;
+    letter-spacing: -3px;
+}
+
+.logo-initials span {
+    color: #c49a6c;
+    font-size: 25px;
+    margin: 0 2px;
+}
+
+.logo-details {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #741b43;
+}
+
+.logo-tagline {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #a77b8e;
+    margin-top: 3px;
+}
+    </style>
+</head>
+
+<body>
+
+<!-- Announcement -->
+<div class="announcement">
+    ✨ Discover Your Beauty – Shop Your Favourite Products Today ✨
+</div>
+
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+
+   <a class="navbar-brand beauty-logo" href="{{ url_for('customer.home') }}">
+    <span class="logo-initials">B<span>&</span>G</span>
+    <span class="logo-details">
+        <span class="logo-name">BEAUTY & GLOW</span>
+        <span class="logo-tagline">YOUR BEAUTY, YOUR STYLE</span>
+    </span>
+</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('customer.home') }}">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('customer.products') }}">Shop</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#categories">Categories</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('customer.my_orders') }}">My Orders</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('customer.profile') }}">My Profile</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('customer.cart') }}">🛒 Cart</a>
+                </li>
+
+                <li class="nav-item ms-lg-2">
+                    <a class="nav-link nav-btn" href="{{ url_for('auth.logout') }}">
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- Hero Banner -->
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                Welcome to Beauty & Glow
+            </div>
+
+            <h1>Beauty Begins With The Right Care.</h1>
+
+            <p>
+                Hello, {{ current_user.full_name }}!
+                Explore our collection of beauty, skincare,
+                haircare and fragrance essentials.
+                Feel confident. Feel beautiful.
+            </p>
+
+            <div class="mt-4">
+
+                <a href="{{ url_for('customer.products') }}"
+                   class="btn btn-main me-2">
+                    Shop Collection →
+                </a>
+
+                <a href="#categories"
+                   class="btn btn-outline-pink">
+                    Explore Categories
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Benefits -->
+<section class="benefits">
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-6 col-md-3 benefit-item">
+                <span>💗</span>
+                Beauty Essentials
+            </div>
+
+            <div class="col-6 col-md-3 benefit-item">
+                <span>✨</span>
+                Quality Products
+            </div>
+
+            <div class="col-6 col-md-3 benefit-item">
+                <span>🛍️</span>
+                Easy Shopping
+            </div>
+
+            <div class="col-6 col-md-3 benefit-item">
+                <span>📦</span>
+                Order Tracking
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Categories -->
+<section class="category-section" id="categories">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <p class="hero-label">Explore Our Collection</p>
+
+            <h2 class="section-heading">
+                Shop By Category
+            </h2>
+
+            <p class="section-subtitle">
+                Find everything you need to look and feel your best.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- Makeup -->
+            <div class="col-6 col-lg-3">
+
+                <a href="{{ url_for('customer.products', category=1) }}"
+                   class="category-card">
+
+                    <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600"
+                         alt="Makeup Products">
+
+                    <div class="category-overlay">
+                        <h4>Makeup</h4>
+                        <p>Enhance your natural beauty →</p>
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- Skincare -->
+            <div class="col-6 col-lg-3">
+
+                <a href="{{ url_for('customer.products', category=2) }}"
+                   class="category-card">
+
+                    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600"
+                         alt="Skincare Products">
+
+                    <div class="category-overlay">
+                        <h4>Skincare</h4>
+                        <p>Care for your glowing skin →</p>
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- Haircare -->
+            <div class="col-6 col-lg-3">
+
+                <a href="{{ url_for('customer.products', category=3) }}"
+                   class="category-card">
+
+                    <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=600"
+                         alt="Haircare Products">
+
+                    <div class="category-overlay">
+                        <h4>Haircare</h4>
+                        <p>Love your beautiful hair →</p>
+                    </div>
+
+                </a>
+
+            </div>
+
+
+            <!-- Perfumes -->
+            <div class="col-6 col-lg-3">
+
+                <a href="{{ url_for('customer.products', category=4) }}"
+                   class="category-card">
+
+                    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600"
+                         alt="Perfumes">
+
+                    <div class="category-overlay">
+                        <h4>Perfumes</h4>
+                        <p>Discover your signature scent →</p>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Promotion Banner -->
+<section class="promo-section">
+
+    <div class="container">
+
+        <div class="promo-banner">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-8">
+
+                    <p class="text-uppercase fw-bold small">
+                        Your Beauty Journey Starts Here
+                    </p>
+
+                    <h2>Discover Something Beautiful.</h2>
+
+                    <p class="mt-3">
+                        Explore our cosmetic collection and find
+                        your new beauty favourites.
+                    </p>
+
+                    <a href="{{ url_for('customer.products') }}"
+                       class="btn promo-btn mt-2">
+                        Explore Products →
+                    </a>
+
+                </div>
+
+                <div class="col-md-4 text-center mt-4 mt-md-0">
+                    <div style="font-size:100px;">💄🌸</div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Why Choose Us -->
+<section class="why-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <p class="hero-label">The Beauty & Glow Experience</p>
+
+            <h2 class="section-heading">
+                Why Choose Us?
+            </h2>
+
+            <p class="section-subtitle">
+                Making your shopping experience simple and enjoyable.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-3 col-6">
+
+                <div class="why-card">
+
+                    <div class="why-icon">💎</div>
+
+                    <h5>Quality Collection</h5>
+
+                    <p>Explore our carefully selected beauty products.</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3 col-6">
+
+                <div class="why-card">
+
+                    <div class="why-icon">🛒</div>
+
+                    <h5>Easy Shopping</h5>
+
+                    <p>Browse products and order with ease.</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3 col-6">
+
+                <div class="why-card">
+
+                    <div class="why-icon">📦</div>
+
+                    <h5>Order Updates</h5>
+
+                    <p>Check your order details and delivery status.</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-3 col-6">
+
+                <div class="why-card">
+
+                    <div class="why-icon">💗</div>
+
+                    <h5>Customer Friendly</h5>
+
+                    <p>A simple and comfortable shopping experience.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Trending Beauty Products -->
+<section class="category-section trending-section">   
+     <div class="container">
+        <div class="text-center mb-5">
+            <p class="hero-label">Popular Choices</p>
+            <h2 class="section-heading">Trending Beauty Products</h2>
+            <p class="section-subtitle">Discover beauty essentials loved by everyone.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="why-card">
+                    <img src="https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=500"
+                         class="img-fluid rounded mb-3" alt="Lipstick">
+                    <h5>Lipstick Collection</h5>
+                    <p>Beautiful shades for every occasion.</p>
+                    <a href="{{ url_for('customer.products') }}" class="btn btn-main mt-3">Shop Now</a>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="why-card">
+                    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500"
+                         class="img-fluid rounded mb-3" alt="Skincare">
+                    <h5>Skincare Essentials</h5>
+                    <p>Give your skin the care it deserves.</p>
+                    <a href="{{ url_for('customer.products') }}" class="btn btn-main mt-3">Shop Now</a>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="why-card">
+                    <img src="https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=500"
+                         class="img-fluid rounded mb-3" alt="Haircare">
+                    <h5>Haircare Products</h5>
+                    <p>Care for healthy and beautiful hair.</p>
+                    <a href="{{ url_for('customer.products') }}" class="btn btn-main mt-3">Shop Now</a>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-6">
+                <div class="why-card">
+                    <img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=500"
+                         class="img-fluid rounded mb-3" alt="Perfume">
+                    <h5>Luxury Fragrances</h5>
+                    <p>Find a fragrance that feels like you.</p>
+                    <a href="{{ url_for('customer.products') }}" class="btn btn-main mt-3">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Beauty Special Offers -->
+<section class="promo-section">
+    <div class="container">
+        <div class="promo-banner text-center">
+            <p class="text-uppercase fw-bold small">A Little Beauty Treat</p>
+            <h2>Make Every Day A Beautiful Day!</h2>
+            <p class="mt-3">Explore our collection and discover your next favourite beauty essential.</p>
+            <a href="{{ url_for('customer.products') }}" class="btn promo-btn mt-3">
+                Explore All Products →
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- Beauty Tips -->
+<section class="why-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="hero-label">Beauty Knowledge</p>
+            <h2 class="section-heading">Beauty Tips & Care Guide</h2>
+            <p class="section-subtitle">Simple tips for your everyday beauty routine.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="why-card">
+                    <div class="why-icon">🌸</div>
+                    <h5>Daily Skincare</h5>
+                    <p>Cleanse your face gently, moisturize regularly and use sunscreen during the day.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="why-card">
+                    <div class="why-icon">💄</div>
+                    <h5>Makeup Care</h5>
+                    <p>Choose products suitable for your skin and always remove makeup before sleeping.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="why-card">
+                    <div class="why-icon">✨</div>
+                    <h5>Haircare Routine</h5>
+                    <p>Use suitable haircare products and avoid excessive heat styling.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Customer Testimonials - Demo Reviews -->
+<section class="category-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <p class="hero-label">Customer Love</p>
+            <h2 class="section-heading">What People Say</h2>
+            <p class="section-subtitle">Sample testimonials for the Beauty & Glow demo website.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="why-card">
+                    <div class="why-icon">⭐⭐⭐⭐⭐</div>
+                    <p>"The website is simple to use and the product collection looks lovely."</p>
+                    <h5 class="mt-3">Beauty Customer</h5>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="why-card">
+                    <div class="why-icon">⭐⭐⭐⭐⭐</div>
+                    <p>"I can easily browse products and manage my shopping cart."</p>
+                    <h5 class="mt-3">Happy Shopper</h5>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="why-card">
+                    <div class="why-icon">⭐⭐⭐⭐⭐</div>
+                    <p>"The categories make it easy to find beauty and skincare products."</p>
+                    <h5 class="mt-3">Online Shopper</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Final Call To Action -->
+<section class="promo-section">
+    <div class="container">
+        <div class="promo-banner text-center">
+            <h2>Ready To Explore Your Beauty?</h2>
+            <p class="mt-3">Find your favourite makeup, skincare, haircare and fragrances.</p>
+            <a href="{{ url_for('customer.products') }}" class="btn promo-btn mt-3">
+                Start Shopping Now →
+            </a>
+        </div>
+    </div>
+</section>
+<!-- Best Sellers -->
+<section class="best-sellers-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <p class="hero-label">Customer Favourites</p>
+
+            <h2 class="section-heading">
+                Our Best Sellers
+            </h2>
+
+            <p class="section-subtitle">
+                Discover the products loved by our customers.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            {% for product, total_sold in best_sellers %}
+
+            <div class="col-lg-3 col-md-6 col-6">
+
+                <div class="best-seller-card">
+
+                    {% if product.image %}
+
+                    <img src="{{ url_for('static', filename='uploads/' + product.image) }}"
+                         alt="{{ product.product_name }}">
+
+                    {% else %}
+
+                    <img src="https://via.placeholder.com/300x230?text=Beauty+Product"
+                         alt="Product Image">
+
+                    {% endif %}
+
+                    <h5>{{ product.product_name }}</h5>
+
+                    <p class="text-muted small">
+                        {{ product.category.category_name }}
+                    </p>
+
+                    <div class="best-seller-price">
+                        ₹{{ product.price }}
+                    </div>
+
+                    <p class="small text-muted mt-2">
+                        {% if total_sold > 0 %}
+                            {{ total_sold }} sold
+                        {% else %}
+                            New Arrival
+                        {% endif %}
+                    </p>
+
+                    <a href="{{ url_for('customer.product_details', product_id=product.product_id) }}"
+                       class="btn btn-main mt-2">
+                        View Product →
+                    </a>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="col-12 text-center">
+                <p class="text-muted">
+                    No products available yet.
+                </p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{{ url_for('customer.products') }}"
+               class="btn btn-outline-pink">
+                View All Products →
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- Footer -->
+<footer>
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-md-5">
+
+                <h4>Beauty & Glow.</h4>
+
+                <p class="mt-3" style="color:#e4cbd6; line-height:1.8;">
+                    Your destination for makeup, skincare,
+                    haircare and beautiful fragrances.
+                    Discover your beauty with us.
+                </p>
+
+            </div>
+
+
+            <div class="col-md-3">
+
+                <h5 class="text-white mb-3">Quick Links</h5>
+
+                <a href="{{ url_for('customer.home') }}">Home</a>
+                <a href="{{ url_for('customer.products') }}">Shop Products</a>
+                <a href="{{ url_for('customer.cart') }}">My Cart</a>
+                <a href="{{ url_for('customer.my_orders') }}">My Orders</a>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <h5 class="text-white mb-3">My Account</h5>
+
+                <a href="{{ url_for('customer.profile') }}">My Profile</a>
+                <a href="{{ url_for('customer.products') }}">Browse Categories</a>
+                <a href="{{ url_for('auth.logout') }}">Logout</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            © 2026 Beauty & Glow. All Rights Reserved.
+
+            <br>
+
+            Cosmetic Ordering System
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

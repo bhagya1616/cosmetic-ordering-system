@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Beauty & Glow</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink: #b83268;
+            --dark: #702044;
+            --light: #fff0f5;
+            --text: #392b33;
+            --muted: #8b7b84;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #fff8fb;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+        }
+
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: linear-gradient(180deg, #702044, #9d315f);
+            padding: 28px 18px;
+            color: white;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            font-weight: bold;
+            padding: 0 10px 30px;
+            border-bottom: 1px solid rgba(255,255,255,.2);
+        }
+
+        .brand small {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-top: 5px;
+            opacity: .75;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #fce8f0;
+            text-decoration: none;
+            padding: 13px 15px;
+            border-radius: 9px;
+            margin-top: 10px;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: rgba(255,255,255,.17);
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 20px 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(90,40,65,.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .topbar h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+            margin: 0;
+        }
+
+        .welcome {
+            margin: 30px 0 22px;
+        }
+
+        .welcome h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+            font-weight: bold;
+        }
+
+        .welcome p { color: var(--muted); }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(90,40,65,.05);
+            border: 1px solid #f5e8ee;
+            height: 100%;
+            transition: .3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(90,40,65,.10);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin-bottom: 17px;
+        }
+
+        .stat-card h3 {
+            font-size: 27px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            padding: 23px;
+            border: 1px solid #f3e6ec;
+            box-shadow: 0 5px 20px rgba(90,40,65,.04);
+            height: 100%;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            color: var(--dark);
+            font-size: 21px;
+        }
+
+        .table {
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            background: #fff0f5;
+            color: #702044;
+            font-weight: 700;
+            white-space: nowrap;
+            border: none;
+            padding: 13px;
+        }
+
+        .table td { padding: 13px; }
+
+        .status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            background: #fff0d8;
+            color: #946200;
+            white-space: nowrap;
+        }
+
+        .status.Delivered { background: #e2f6e9; color: #198754; }
+        .status.Shipped { background: #e3efff; color: #2463a6; }
+        .status.Confirmed { background: #e9e4ff; color: #6144a5; }
+        .status.Cancelled { background: #ffe4e4; color: #c0392b; }
+
+        .low-stock-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px 0;
+            border-bottom: 1px solid #f3e8ed;
+            gap: 10px;
+        }
+
+        .low-stock-item:last-child { border: none; }
+
+        .stock-number {
+            color: #c0392b;
+            background: #ffe8eb;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .btn-pink {
+            background: var(--pink);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 15px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .btn-pink:hover {
+            background: var(--dark);
+            color: white;
+        }
+
+        .empty {
+            color: var(--muted);
+            text-align: center;
+            padding: 25px 5px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                position: relative;
+                padding: 15px;
+            }
+
+            .brand { padding-bottom: 15px; }
+
+            .sidebar a {
+                display: inline-block;
+                margin: 5px 2px;
+                padding: 9px 11px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+    <div class="brand">
+        B&G BEAUTY
+        <small>ADMIN PANEL</small>
+    </div>
+
+    <a href="{{ url_for('admin.dashboard') }}" class="active">🏠 Dashboard</a>
+    <a href="{{ url_for('admin.products') }}">💄 Manage Products</a>
+    <a href="{{ url_for('admin.add_product') }}">➕ Add Product</a>
+    <a href="{{ url_for('admin.categories') }}">
+    Manage Categories
+</a>
+    <a href="{{ url_for('admin.orders') }}">📦 Manage Orders</a>
+    <a href="{{ url_for('admin.logout') }}">🚪 Logout</a>
+</aside>
+
+<!-- Main Content -->
+<main class="main">
+
+    <div class="topbar">
+        <h4>Beauty & Glow | Admin Dashboard</h4>
+        <span class="text-muted small">Administrator Panel</span>
+    </div>
+
+    <div class="welcome">
+        <h2>Welcome, {{ session.get('admin_name', 'Admin') }}! ✨</h2>
+        <p>Here's what's happening with your beauty store today.</p>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon">💄</div>
+                <h3>{{ total_products }}</h3>
+                <p>Total Products</p>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon">👩</div>
+                <h3>{{ total_customers }}</h3>
+                <p>Total Customers</p>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <h3>{{ total_orders }}</h3>
+                <p>Total Orders</p>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <h3>₹{{ "%.2f"|format(total_revenue|float) }}</h3>
+                <p>Total Revenue (excluding cancelled)</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Recent Orders -->
+    <div class="row g-4">
+
+        <div class="col-lg-8">
+            <div class="section-card">
+
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                    <h5 class="section-title mb-0">Recent Orders</h5>
+                    <a href="{{ url_for('admin.orders') }}" class="btn-pink">View All Orders</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for order in recent_orders %}
+                            <tr>
+                                <td>#{{ order.order_id }}</td>
+                                <td>{{ order.user.full_name if order.user else 'Customer' }}</td>
+                                <td>{{ order.order_date.strftime('%d %b %Y') if order.order_date else '-' }}</td>
+                                <td>₹{{ "%.2f"|format(order.total_amount|float) }}</td>
+                                <td>
+                                    <span class="status {{ order.order_status }}">
+                                        {{ order.order_status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="5" class="empty">No orders available yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Low Stock -->
+        <div class="col-lg-4">
+            <div class="section-card">
+
+                <h5 class="section-title mb-3">⚠️ Low Stock Products</h5>
+
+                {% for product in low_stock_products %}
+                <div class="low-stock-item">
+                    <div>
+                        <div class="fw-bold small">{{ product.product_name }}</div>
+                        <div class="text-muted" style="font-size:11px;">Product ID: {{ product.product_id }}</div>
+                    </div>
+
+                    <span class="stock-number">{{ product.stock }} left</span>
+                </div>
+                {% else %}
+                    <div class="empty">All products have sufficient stock.</div>
+                {% endfor %}
+
+                <a href="{{ url_for('admin.products') }}" class="btn-pink d-inline-block mt-3">
+                    Manage Products
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <p class="text-center text-muted small mt-5">
+        © 2026 Beauty & Glow | Admin Panel
+    </p>
+
+</main>
+
+</body>
+</html>
